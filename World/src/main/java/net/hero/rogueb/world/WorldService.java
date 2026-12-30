@@ -1,28 +1,28 @@
 package net.hero.rogueb.world;
 
 import net.hero.rogueb.dungeonclient.DungeonServiceClient;
-import net.hero.rogueb.world.mapper.ServiceMapper;
 import net.hero.rogueb.world.o.DungeonInfo;
 import net.hero.rogueb.world.o.ServiceInfo;
+import net.hero.rogueb.world.repository.ServiceRepository;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 
 @Service
 public class WorldService {
     private final DungeonServiceClient dungeonServiceClient;
-    private final ServiceMapper serviceMapper;
+    private final ServiceRepository serviceRepository;
 
     public WorldService(DungeonServiceClient dungeonServiceClient,
-                        ServiceMapper serviceMapper) {
+                        ServiceRepository serviceRepository) {
         this.dungeonServiceClient = dungeonServiceClient;
-        this.serviceMapper = serviceMapper;
+        this.serviceRepository = serviceRepository;
     }
 
     public Mono<DungeonInfo> getStartDungeon() {
         final String dungeonName = "dungeon";
         return this.dungeonServiceClient.findByName(dungeonName)
                 .flatMap(dungeonDto -> {
-                    if(dungeonDto.id() == null){
+                    if (dungeonDto.id() == null) {
                         return Mono.empty();
                     }
                     return Mono.just(dungeonDto.id());
@@ -35,6 +35,6 @@ public class WorldService {
     }
 
     public String getEndPoint() {
-        return this.serviceMapper.findByType(1);
+        return this.serviceRepository.findByType(1);
     }
 }
